@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import API from "../services/api";
 import { useNavigate } from "react-router-dom";
 
 function Products() {
   const [products, setProducts] = useState([]);
   const navigate = useNavigate();
-  const token = localStorage.getItem("access_token");
 
-  // Dynamically overrides global DOM layouts to enforce light theme background
   useEffect(() => {
     const originalBodyBg = document.body.style.backgroundColor;
     const originalHtmlBg = document.documentElement.style.backgroundColor;
@@ -23,15 +21,7 @@ function Products() {
 
   const fetchProducts = async () => {
     try {
-      const response = await axios.get(
-        "http://127.0.0.1:8000/product/products/",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
+      const response = await API.get("product/products/");
       console.log(response.data);
       setProducts(response.data);
     } catch (error) {
@@ -58,13 +48,13 @@ function Products() {
           {products.length === 0 ? (
             <p style={styles.emptyText}>No products found. Start tracking items to view them here.</p>
           ) : (
-            products.map((product, index) => (
-              <div key={index} style={styles.productItem}>
+            products.map((product) => (
+              <div key={product.id} style={styles.productItem}>
                 <div style={styles.productInfo}>
                   <h3 style={styles.productName}>{product.product_name}</h3>
                   <p style={styles.productPrice}>Target: ₹{product.target_price}</p>
                 </div>
-                <button 
+                <button
                   style={styles.btnAction}
                   onClick={() => navigate(`/price-history/${product.id}`)}
                 >
@@ -80,23 +70,23 @@ function Products() {
 }
 
 const styles = {
-  page: { 
-    minHeight: "100vh", 
-    width: "100%", // Fixed: Replaced 100vw to eliminate structural page clipping bounds
-    display: "flex", 
-    alignItems: "center", 
-    justifyContent: "center", 
+  page: {
+    minHeight: "100vh",
+    width: "100%",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
     backgroundColor: "#f5f5f5",
     boxSizing: "border-box",
-    padding: "1.5rem" // Fixed: Acts as a structural spacing frame for low-res screens
+    padding: "1.5rem"
   },
-  card: { 
-    backgroundColor: "#ffffff", 
-    border: "1px solid #e0e0e0", 
-    borderRadius: "12px", 
-    padding: "2rem", 
-    width: "100%", 
-    maxWidth: "500px", 
+  card: {
+    backgroundColor: "#ffffff",
+    border: "1px solid #e0e0e0",
+    borderRadius: "12px",
+    padding: "2rem",
+    width: "100%",
+    maxWidth: "500px",
     boxShadow: "0 4px 6px rgba(0,0,0,0.05)",
     boxSizing: "border-box",
     display: "flex",
@@ -107,17 +97,17 @@ const styles = {
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: "4px",
-    gap: "10px" // Fixed: Avoids interactive element overlap on extremely tight mobile panels
+    gap: "10px"
   },
-  title: { 
-    fontSize: "20px", 
-    fontWeight: "600", 
+  title: {
+    fontSize: "20px",
+    fontWeight: "600",
     color: "#111111",
     margin: 0
   },
-  sub: { 
-    fontSize: "14px", 
-    color: "#666666", 
+  sub: {
+    fontSize: "14px",
+    color: "#666666",
     marginBottom: "1.5rem"
   },
   listContainer: {
@@ -127,7 +117,7 @@ const styles = {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    padding: "16px 0", // Fixed: Expanded hit targets for mobile interaction safety 
+    padding: "16px 0",
     borderBottom: "1px solid #eeeeee",
     gap: "12px"
   },
@@ -135,30 +125,30 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     gap: "4px",
-    maxWidth: "70%" // Fixed: Keeps text from overflowing underneath action buttons
+    maxWidth: "70%"
   },
   productName: {
     fontSize: "15px",
     fontWeight: "500",
     color: "#111111",
     margin: 0,
-    wordBreak: "break-word" // Fixed: Forces long custom product names to wrap cleanly on phone screens
+    wordBreak: "break-word"
   },
   productPrice: {
     fontSize: "13px",
     color: "#666666",
     margin: 0
   },
-  btnAction: { 
-    padding: "10px 14px", // Fixed: Tap area optimized for mobile view targets
-    fontSize: "13px", 
-    fontWeight: "500", 
-    backgroundColor: "#111111", 
-    color: "#ffffff", 
-    border: "none", 
-    borderRadius: "6px", 
+  btnAction: {
+    padding: "10px 14px",
+    fontSize: "13px",
+    fontWeight: "500",
+    backgroundColor: "#111111",
+    color: "#ffffff",
+    border: "none",
+    borderRadius: "6px",
     cursor: "pointer",
-    whiteSpace: "nowrap" // Fixed: Stops button label words from wrapping or fracturing awkwardly
+    whiteSpace: "nowrap"
   },
   btnBack: {
     padding: "8px 12px",
