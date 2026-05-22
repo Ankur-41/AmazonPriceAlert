@@ -35,7 +35,7 @@ function Register() {
     }
 
     try {
-      await axios.post("http://127.0.0.1:8000/user/register/", {
+      await axios.post("https://pricealert-backend.onrender.com/user/register/", {
         username,
         email,
         password,

@@ -5,7 +5,7 @@ import axios from "axios";
 const CURRENT_NETWORK_IP = "192.168.1.5"; 
 
 const API = axios.create({
-  baseURL: `http://${CURRENT_NETWORK_IP}:8000/`,
+  baseURL: "https://pricealert-backend.onrender.com/",
 });
 
 API.interceptors.request.use(
