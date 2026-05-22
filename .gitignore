@@ -1,0 +1,7 @@
+.env
+venv/
+*.pyc
+db.sqlite3
+celerybeat-schedule
+__pycache__
+staticfiles
